@@ -1,0 +1,72 @@
+// Simple hand-assembled program for modular-mips-core
+// Format: one 32-bit word per line, hex, no 0x prefix.
+// Comments are allowed (ignored by $readmemh).
+//
+// Registers used:
+//   $1 = base address for data
+//   $2 = constant 5
+//   $3 = constant 7
+//   $4 = sum = $2 + $3 = 12
+//   $5 = loaded value from memory
+//   $6 = loop counter
+//
+// Memory (dmem):
+//   At address 0x0000_0000: initial value (via data_init.mem, optional)
+//
+// Program steps:
+//   0: addi $1,$0,0      ; base address 0
+//   1: addi $2,$0,5
+//   2: addi $3,$0,7
+//   3: add  $4,$2,$3     ; $4 = 12
+//   4: sw   $4,0($1)     ; store 12 to mem[0]
+//   5: lw   $5,0($1)     ; load back into $5
+//   6: addi $6,$0,3      ; simple loop counter
+//   7: beq  $6,$0,2      ; if 0, skip ahead
+//   8: addi $6,$6,-1     ; decrement
+//   9: beq  $0,$0,-3     ; unconditional branch via beq to self
+//  10: NOP
+//
+// Encodings (MIPS32):
+//   addi rt,rs,imm: 001000 rs rt imm
+//   add  rd,rs,rt : 000000 rs rt rd 00000 100000
+//   sw   rt,off(rs): 101011 rs rt off
+//   lw   rt,off(rs): 100011 rs rt off
+//   beq  rs,rt,off: 000100 rs rt off
+//
+// 0: addi $1,$0,0
+20010000
+// 1: addi $2,$0,5
+20020005
+// 2: addi $3,$0,7
+20030007
+// 3: add $4,$2,$3
+00432020
+// 4: sw $4,0($1)
+ac240000
+// 5: lw $5,0($1)
+8c250000
+// 6: addi $6,$0,3
+20060003
+// 7: beq $6,$0,2 (skip two instructions if $6 == 0)
+10c00002
+// 8: addi $6,$6,-1
+20c6ffff
+// 9: beq $0,$0,-3 (branch back to instruction 7)
+1000fffd
+// 10: NOP
+00000000
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
